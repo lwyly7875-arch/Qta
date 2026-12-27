@@ -1,0 +1,122 @@
+services:
+  - type: web
+    name: quran-agent-api
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: EMBEDDED_SCHEDULER
+        value: "false"
+      - key: SEED_DEMO
+        value: "false"
+      - key: STORAGE_BACKEND
+        value: auto
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: quran-videos
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        value: مدير الوكيل
+      - key: TIKTOK_CLIENT_KEY
+        sync: false
+      - key: TIKTOK_CLIENT_SECRET
+        sync: false
+      - key: TIKTOK_REDIRECT_URI
+        sync: false
+      - key: TIKTOK_SCOPES
+        value: user.info.basic,video.publish
+      - key: TIKTOK_ENABLED
+        value: "false"
+      - key: TIKTOK_AUDIT_APPROVED
+        value: "false"
+      - key: ARK_API_KEY
+        sync: false
+      - key: ARK_MODEL
+        sync: false
+      - key: ARK_BASE_URL
+        value: https://ark.volcengine.com/api/v3/chat/completions
+      - key: ALLOWED_MEDIA_HOSTS
+        value: cdn.islamic.network,everyayah.com,www.everyayah.com
+
+  - type: worker
+    name: quran-agent-worker
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: python -m app.worker
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: EMBEDDED_SCHEDULER
+        value: "false"
+      - key: SEED_DEMO
+        value: "false"
+      - key: STORAGE_BACKEND
+        value: auto
+      - key: FRONTEND_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: quran-videos
+      - key: JWT_SECRET
+        sync: false
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: TIKTOK_CLIENT_KEY
+        sync: false
+      - key: TIKTOK_CLIENT_SECRET
+        sync: false
+      - key: TIKTOK_REDIRECT_URI
+        sync: false
+      - key: TIKTOK_SCOPES
+        value: user.info.basic,video.publish
+      - key: TIKTOK_ENABLED
+        sync: false
+      - key: TIKTOK_AUDIT_APPROVED
+        sync: false
+      - key: ARK_API_KEY
+        sync: false
+      - key: ARK_MODEL
+        sync: false
+      - key: ARK_BASE_URL
+        value: https://ark.volcengine.com/api/v3/chat/completions
+      - key: ALLOWED_MEDIA_HOSTS
+        value: cdn.islamic.network,everyayah.com,www.everyayah.com
+      - key: WORKER_DISCOVERY_INTERVAL_MINUTES
+        value: "360"
+      - key: WORKER_PUBLISH_INTERVAL_SECONDS
+        value: "20"

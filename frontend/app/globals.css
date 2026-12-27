@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-quran: "Amiri", "Noto Kufi Arabic", serif;
+  --color-night: #050d0c;
+  --color-panel: #0a1917;
+  --color-gold: #d9b46d;
+  --color-emerald: #1f9d7a;
+}
+
+@font-face {
+  font-family: "Amiri";
+  src: url("/fonts/Amiri-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Amiri";
+  src: url("/fonts/Amiri-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Kufi Arabic";
+  src: url("/fonts/NotoKufiArabic.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #050d0c;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #050d0c;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(31, 157, 122, 0.16), transparent 38%),
+    radial-gradient(circle at 88% 90%, rgba(217, 180, 109, 0.09), transparent 42%),
+    linear-gradient(180deg, #06110f 0%, #050d0c 55%, #07110f 100%);
+  background-attachment: fixed;
+  color: #eef3ef;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(217, 180, 109, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 180, 109, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/[0.07] bg-[#0a1917]/85 shadow-[0_18px_50px_rgba(0,0,0,0.28)] backdrop-blur-sm;
+  }
+  .card-soft {
+    @apply rounded-xl border border-white/[0.06] bg-white/[0.025];
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-gold {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-45 bg-gradient-to-l from-[#c79d55] to-[#e7cd95] text-[#101a16] shadow-[0_8px_24px_rgba(217,180,109,0.2)] hover:brightness-110 active:scale-[0.98];
+  }
+  .btn-emerald {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-45 bg-emerald-500/90 text-emerald-950 hover:bg-emerald-400 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-45 border border-white/10 bg-white/[0.035] text-slate-200 hover:border-[#d9b46d]/40 hover:bg-white/[0.07];
+  }
+  .btn-danger {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-45 border border-rose-500/25 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20;
+  }
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-[#061210]/80 px-3.5 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-[#d9b46d]/60 focus:ring-2 focus:ring-[#d9b46d]/10;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium text-slate-400;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold leading-none;
+  }
+  .section-title {
+    @apply text-lg font-bold text-slate-100;
+  }
+  .muted {
+    @apply text-xs leading-6 text-slate-400;
+  }
+}
+
+.quran {
+  font-family: var(--font-quran);
+}
+
+.gold-text {
+  background: linear-gradient(120deg, #f4dfb1 10%, #c79d55 55%, #f1d69d 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 180, 109, 0.35), transparent);
+}
+
+.pattern-bg {
+  background-image: radial-gradient(rgba(217, 180, 109, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fadeUp 0.45s ease both;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-pulse-soft {
+  animation: pulseSoft 2s ease-in-out infinite;
+}

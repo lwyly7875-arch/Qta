@@ -1,0 +1,10 @@
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+tests
+storage
+quran_agent.db*
+pytest.log
+pip-install.log
+.env
