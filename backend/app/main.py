@@ -20,7 +20,7 @@ logger = logging.getLogger("quran_agent")
 # Served for any GET path whose basename looks like tiktok<token>.txt so the
 # verification succeeds regardless of the URL prefix / token the user registers.
 import re as _re
-_TIKTOK_VERIFY_RE = _re.compile(r"^tiktok([A-Za-z0-9]+)\.txt$")
+_TIKTOK_VERIFY_RE = _re.compile(r"tiktok([A-Za-z0-9]+)\.txt")
 
 
 @asynccontextmanager
@@ -61,12 +61,14 @@ def create_app() -> FastAPI:
 
     @app.middleware("http")
     async def tiktok_site_verification(request, call_next):
-        if request.method == "GET":
-            basename = request.url.path.rsplit("/", 1)[-1]
-            m = _TIKTOK_VERIFY_RE.match(basename)
+        if request.method in ("GET", "HEAD"):
+            m = _TIKTOK_VERIFY_RE.search(request.url.path)
             if m:
                 token = m.group(1)
-                return Response(content=f"tiktok-developers-site-verification={token}", media_type="text/plain")
+                body = f"tiktok-developers-site-verification={token}" if request.method == "GET" else ""
+                resp = Response(content=body, media_type="text/plain")
+                resp.headers["Content-Length"] = str(len(f"tiktok-developers-site-verification={token}"))
+                return resp
         return await call_next(request)
 
     app.include_router(router, prefix=cfg.api_prefix)
