@@ -16,11 +16,11 @@ from .services.scheduler import create_scheduler
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 logger = logging.getLogger("quran_agent")
 
-# TikTok developer portal domain/URL-prefix verification signature file.
-# Served for any GET path ending with this filename so the verification
-# succeeds regardless of the URL prefix the user registered in TikTok.
-TIKTOK_VERIFY_FILENAME = "tiktokzQaj9KRLUnBgeKK9LAIXXJyf50GYBlDd.txt"
-TIKTOK_VERIFY_CONTENT = "tiktok-developers-site-verification=zQaj9KRLUnBgeKK9LAIXXJyf50GYBlDd"
+# TikTok developer portal domain/URL-prefix verification signature files.
+# Served for any GET path whose basename looks like tiktok<token>.txt so the
+# verification succeeds regardless of the URL prefix / token the user registers.
+import re as _re
+_TIKTOK_VERIFY_RE = _re.compile(r"^tiktok([A-Za-z0-9]+)\.txt$")
 
 
 @asynccontextmanager
@@ -61,8 +61,12 @@ def create_app() -> FastAPI:
 
     @app.middleware("http")
     async def tiktok_site_verification(request, call_next):
-        if request.method == "GET" and request.url.path.endswith(TIKTOK_VERIFY_FILENAME):
-            return Response(content=TIKTOK_VERIFY_CONTENT, media_type="text/plain")
+        if request.method == "GET":
+            basename = request.url.path.rsplit("/", 1)[-1]
+            m = _TIKTOK_VERIFY_RE.match(basename)
+            if m:
+                token = m.group(1)
+                return Response(content=f"tiktok-developers-site-verification={token}", media_type="text/plain")
         return await call_next(request)
 
     app.include_router(router, prefix=cfg.api_prefix)
